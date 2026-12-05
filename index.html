@@ -4,143 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Change Shop Rédemption</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071a2b);--ink:light-dark(#0b1b2b,#eef5fb);--blue:#0a74d8;--deep:light-dark(#0b3d6e,#0f3358);--yel:#f7d100;--red:#d7141a;--soft:light-dark(#eef5fc,#0d2740);--line:light-dark(#d4e3f1,#1d3e5e);--mut:light-dark(#4a5e72,#9db4c9)}
+:root{color-scheme:light dark;--k:1;--bg:light-dark(#ffffff,#071a2b);--ink:light-dark(#0b1b2b,#eef5fb);--blue:#0a74d8;--deep:light-dark(#0b3d6e,#0f3358);--yel:#f7d100;--red:#d7141a;--soft:light-dark(#eef5fc,#0d2740);--line:light-dark(#d4e3f1,#1d3e5e);--mut:light-dark(#4a5e72,#9db4c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.wrap{width:100%;padding:0 12px 40px}
-h2{font-size:20px;margin:0 0 10px}
-button,input{font:inherit;color:inherit}
-button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);cursor:pointer;padding:0 14px;font-weight:600}
-button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
-.card{background:var(--soft);border-radius:16px;padding:16px;margin-top:16px}
-.n{font-variant-numeric:tabular-nums}
-.t{color:var(--mut);font-size:13px}
-.top{background:var(--deep);color:#fff;padding:14px 12px 18px;border-bottom:6px solid var(--yel)}
-.top .in{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.top h1{margin:0;font-size:32px;line-height:1.05;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.top{background:var(--deep);color:#fff;padding:14px 12px 16px;border-bottom:6px solid var(--yel);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{margin:0;font-size:30px;line-height:1.05}
 .top small{opacity:.85;font-size:14px}
-.rates{display:flex;gap:8px;flex-wrap:wrap}
-.rate{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 10px;text-align:right}
-.rate b{display:block;font-size:20px}
-.rate span{font-size:13px;opacity:.85}
-.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px}
-.seg button{padding:4px 6px;line-height:1.2}
+.top button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff;padding:0 12px;flex:none}
+.wrap{width:100%;padding:0 12px 40px}
+.card{background:var(--soft);border-radius:16px;padding:16px;margin-top:14px}
+.lab{display:block;font-size:15px;color:var(--mut);margin:0 0 6px;font-weight:600}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:16px;margin:16px 0 6px}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+input{width:100%;font-size:16px;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1 1 0;padding:0 6px}
 .seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.seg.u button[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}
-.lab{font-size:14px;color:var(--mut);margin:4px 0}
-.big{font-size:28px;font-weight:800;min-height:60px}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chips button{min-width:56px}
-.bill{display:grid;grid-template-columns:minmax(0,1fr) 44px 54px 44px minmax(0,1.1fr);gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.bill b{display:block;font-size:18px}
-.bill button{padding:0;font-size:22px}
-.bill .cnt{text-align:center;padding:4px;min-height:44px;font-weight:800}
-.bill .st{text-align:right;font-weight:600;font-size:15px;overflow-wrap:anywhere}
-.res{margin-top:14px;background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px}
+.big{font-size:calc(30px*var(--k));font-weight:800;min-height:64px}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.rates button{font-size:calc(18px*var(--k));padding:0 4px}
+.rates button[aria-pressed=true]{background:var(--deep);border-color:var(--yel);color:#fff}
+.other{margin-top:8px}
+.res{background:var(--deep);color:#fff}
 .res .lab{color:#cfe2f5}
-.res .val{font-size:clamp(30px,9vw,52px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
-.res .sub{margin-top:6px;font-size:15px;color:#ffe766}
-.warn{margin-top:8px;color:#fff;background:var(--red);border-radius:8px;padding:6px 10px;font-size:14px}
-.ok{width:100%;margin-top:12px;background:var(--yel);border-color:var(--yel);color:#0b1b2b;font-size:18px;min-height:52px}
-.ok:disabled{opacity:.45;cursor:not-allowed}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
-.note{font-size:14px;color:var(--mut);margin:8px 0 0}
-.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.tot div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
-.tot span{display:block;font-size:13px;color:var(--mut)}
-.tot b{font-size:15px;overflow-wrap:anywhere}
-.jr{list-style:none;margin:0;padding:0}
-.jr li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.jr .r{text-align:right}
-.tag{font-size:13px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--blue);color:#fff}
-.tag.a{background:var(--red)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.row button{flex:1}
-.conf{margin-top:10px;background:var(--bg);border:2px solid var(--red);border-radius:10px;padding:10px}
-.empty{color:var(--mut);font-size:15px;padding:8px 0}
+.val{font-size:calc(clamp(32px,10vw,54px)*var(--k));font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.sub{margin-top:6px;color:#ffe766;font-size:16px}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px;margin-bottom:6px}
+.trow button{padding:0;color:var(--red);font-size:20px}
+.add{width:100%}
+.info{background:var(--bg);border-radius:10px;padding:10px 12px;margin-top:6px}
+.info b{font-size:22px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.row button{flex:1;padding:0 10px}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="in">
+<header class="top">
   <div><h1>Change</h1><small>Shop Rédemption · USD ↔ FC</small></div>
-  <div class="rates">
-    <div class="rate"><span>J'achète</span><b class="n" id="hAch">—</b></div>
-    <div class="rate"><span>Je vends 1 $</span><b class="n" id="hVen">—</b></div>
-  </div>
-</div></header>
+  <button id="openSet" aria-expanded="false">Paramètres</button>
+</header>
 
 <main class="wrap">
 
 <section class="card">
-  <div class="seg" id="mode">
-    <button data-m="vend" aria-pressed="true">Client vend des $</button>
-    <button data-m="achete" aria-pressed="false">Client achète des $</button>
+  <div class="seg" id="sens">
+    <button data-s="usd" aria-pressed="true">Dollars → Francs</button>
+    <button data-s="fc" aria-pressed="false">Francs → Dollars</button>
   </div>
-  <div id="vendBox">
-    <div class="lab">Compte les billets du client (touche + pour chaque billet)</div>
-    <div id="bills"></div>
-  </div>
-  <div id="achBox" hidden>
-    <div class="seg u" id="unit">
-      <button data-u="fc" aria-pressed="true">Il apporte des FC</button>
-      <button data-u="usd" aria-pressed="false">Il veut des $</button>
-    </div>
-    <label class="lab" for="amt" id="amtLab">Montant en francs congolais</label>
-    <input id="amt" class="big n" inputmode="decimal" placeholder="0" autocomplete="off">
-    <div class="chips" id="chips"></div>
-  </div>
-  <div class="res" aria-live="polite">
-    <div class="lab" id="rLab">Tu donnes au client</div>
-    <div class="val n" id="rVal">0 FC</div>
-    <div class="sub" id="rSub"></div>
-    <div class="warn" id="rWarn" hidden></div>
-  </div>
-  <button class="ok" id="ok" disabled>Valider l'opération</button>
 </section>
 
 <section class="card">
-  <h2>Mes taux</h2>
-  <label class="lab" for="tV">Taux de vente (1 $ =)</label>
-  <input id="tV" class="n" inputmode="decimal">
-  <div class="lab" style="margin-top:12px">Taux d'achat selon le billet (1 $ =)</div>
-  <div class="rgrid" id="rgrid"></div>
-  <p class="note" id="gain"></p>
+  <label class="lab" for="som" id="somLab">Somme du client (en dollars)</label>
+  <input id="som" class="big" inputmode="decimal" placeholder="0" autocomplete="off">
 </section>
 
 <section class="card">
-  <h2>Mon fonds (caisse)</h2>
-  <div class="grid2">
-    <div><label class="lab" for="fU">Dollars en caisse</label><input id="fU" class="n" inputmode="decimal"></div>
-    <div><label class="lab" for="fF">Francs en caisse</label><input id="fF" class="n" inputmode="decimal"></div>
-  </div>
-  <p class="note" id="cap"></p>
-  <p class="note">Le fonds se met à jour tout seul à chaque opération validée.</p>
+  <span class="lab">Taux (1 $ =)</span>
+  <div class="rates" id="rates"></div>
+  <input id="autre" class="other" inputmode="decimal" placeholder="Autre taux…" aria-label="Autre taux">
 </section>
 
-<section class="card">
-  <h2>Journal du jour</h2>
-  <div class="tot">
-    <div><span>$ achetés</span><b class="n" id="sA">0</b></div>
-    <div><span>$ vendus</span><b class="n" id="sV">0</b></div>
-    <div><span>Bénéfice</span><b class="n" id="sB">0</b></div>
+<section class="card res" aria-live="polite">
+  <span class="lab" id="totLab">Total en francs</span>
+  <div class="val" id="tot">0 FC</div>
+  <div class="sub" id="sub"></div>
+</section>
+
+<section class="card" id="set" hidden>
+  <h2>Paramètres</h2>
+
+  <h3>Taux préétablis</h3>
+  <div id="tlist"></div>
+  <button class="add" id="addT">Ajouter un taux</button>
+
+  <h3>Arrondi des francs</h3>
+  <div class="seg" id="arr">
+    <button data-a="0">Aucun</button><button data-a="100">100</button><button data-a="500">500</button><button data-a="1000">1 000</button>
   </div>
-  <ul class="jr" id="jr"></ul>
+  <p class="note">Le total en francs est arrondi au plus proche.</p>
+
+  <h3>Thème</h3>
+  <div class="seg" id="theme">
+    <button data-t="auto">Auto</button><button data-t="light">Clair</button><button data-t="dark">Sombre</button>
+  </div>
+
+  <h3>Taille des chiffres</h3>
+  <div class="seg" id="size">
+    <button data-k="1">Normal</button><button data-k="1.2">Grand</button><button data-k="1.4">Très grand</button>
+  </div>
+
+  <h3>Taux du dollar (internet)</h3>
+  <div class="info" id="info">Appuie sur « Actualiser » pour voir le taux.</div>
   <div class="row">
-    <button id="undo">Annuler la dernière</button>
-    <button id="reset">Nouvelle journée</button>
+    <button id="refresh">Actualiser</button>
+    <button id="useOff">Utiliser ce taux</button>
   </div>
-  <div class="conf" id="conf" hidden>
-    Effacer tout le journal du jour ? Le fonds reste comme il est.
-    <div class="row"><button id="cYes" style="border-color:var(--red)">Oui, effacer</button><button id="cNo">Non</button></div>
-  </div>
-  <p class="note">Bénéfice = ce que tu gagnes en revendant au taux de vente les dollars achetés.</p>
+  <p class="note">C'est le taux officiel international USD → CDF. Le taux du marché à Lubumbashi peut être différent : garde-le comme repère.</p>
 </section>
 
 </main>
@@ -148,102 +115,78 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
 <script>
 {
 const $=id=>document.getElementById(id);
-const D=[1,2,5,10,20,50,100];
 const fmt=(x,d=0)=>Number(x||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
-const usd=x=>fmt(x,Number.isInteger(+x)?0:2)+' $';
-const fc=x=>fmt(Math.round(x))+' FC';
 const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0};
-const R0={1:2200,2:2200,5:2200,10:2200,20:2250,50:2280,100:2280};
-let S={ven:2300,r:{...R0},fU:0,fF:0,mode:'vend',unit:'fc',jr:[]};
-try{const raw=localStorage.getItem('changeRedemption2');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
-S.r=Object.assign({...R0},S.r);
-const save=()=>{try{localStorage.setItem('changeRedemption2',JSON.stringify(S))}catch(e){}};
-let N={},cur=null;
-const maxR=()=>Math.max(...D.map(d=>S.r[d]));
-const minR=()=>Math.min(...D.map(d=>S.r[d]));
+let S={sens:'usd',T:[2200,2250,2280,2300],sel:0,arr:0,theme:'auto',k:1,off:null};
+try{const r=localStorage.getItem('changeSimple');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('changeSimple',JSON.stringify(S))}catch(e){}};
 
-function renderBills(){
-  $('bills').innerHTML=D.map(d=>`<div class="bill"><div><b>${d} $</b><span class="t">à ${fmt(S.r[d])}</span></div><button data-d="${d}" data-k="-1" aria-label="moins un billet de ${d}">−</button><input class="cnt n" data-d="${d}" inputmode="numeric" placeholder="0" value="${N[d]||''}" aria-label="nombre de billets de ${d}"><button data-d="${d}" data-k="1" aria-label="plus un billet de ${d}">+</button><div class="st n" id="st${d}"></div></div>`).join('');
-}
+function taux(){const a=num($('autre').value);return a>0?a:(S.T[S.sel]||0)}
+function arrondi(x){return S.arr?Math.round(x/S.arr)*S.arr:x}
+function press(box,attr,val){for(const b of $(box).children)b.setAttribute('aria-pressed',String(b.dataset[attr])===String(val))}
+
 function renderRates(){
-  $('rgrid').innerHTML=D.map(d=>`<div><label class="lab" for="r${d}">Billet ${d} $</label><input id="r${d}" data-r="${d}" class="n" inputmode="decimal" value="${S.r[d]}"></div>`).join('');
+  if(S.sel>=S.T.length)S.sel=0;
+  const a=num($('autre').value)>0;
+  $('rates').style.gridTemplateColumns=`repeat(${Math.min(S.T.length,4)},minmax(0,1fr))`;
+  $('rates').innerHTML=S.T.map((t,i)=>`<button data-i="${i}" aria-pressed="${!a&&i===S.sel}">${fmt(t)}</button>`).join('');
+}
+function renderList(){
+  $('tlist').innerHTML=S.T.map((t,i)=>`<div class="trow"><input data-e="${i}" inputmode="decimal" value="${t}" aria-label="Taux ${i+1}"><button data-x="${i}" aria-label="Supprimer ce taux">×</button></div>`).join('');
+}
+function applyLook(){
+  if(S.theme==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=S.theme;
+  document.documentElement.style.setProperty('--k',S.k);
+  press('arr','a',S.arr);press('theme','t',S.theme);press('size','k',S.k);
+}
+function showOff(){
+  if(!S.off){$('info').textContent='Appuie sur « Actualiser » pour voir le taux.';return}
+  $('info').innerHTML='';
+  const b=document.createElement('b');b.textContent='1 $ = '+fmt(S.off.v)+' FC';
+  const s=document.createElement('div');s.className='note';s.textContent='Mis à jour : '+S.off.d;
+  $('info').append(b,s);
 }
 
 function calc(){
-  let give='',sub='',lab='Tu donnes au client',op=null;
-  if(S.mode==='vend'){
-    let u=0,f=0,b=0;
-    for(const d of D){const c=N[d]||0,s=c*d*S.r[d];u+=c*d;f+=s;b+=c*d*(S.ven-S.r[d]);$('st'+d).textContent=c?fc(s):''}
-    give=fc(f);sub=u?`Pour ${usd(u)} en billets · ton gain : ${fc(b)}`:'Touche + pour chaque billet du client';
-    op={type:'achat',u,f,b};
+  const s=num($('som').value),t=taux();
+  press('sens','s',S.sens);
+  if(S.sens==='usd'){
+    $('somLab').textContent='Somme du client (en dollars)';
+    $('totLab').textContent='Total en francs';
+    const f=arrondi(s*t);
+    $('tot').textContent=fmt(f)+' FC';
+    $('sub').textContent=s?`${fmt(s,Number.isInteger(s)?0:2)} $ × ${fmt(t)}${S.arr?' · arrondi à '+fmt(S.arr):''}`:'';
   }else{
-    const a=num($('amt').value),V=S.ven;
-    if(S.unit==='fc'){const u=Math.floor(a/V),r=a-u*V;give=usd(u);sub=a?(r>0?`Monnaie à rendre : ${fc(r)}`:'Pas de monnaie à rendre'):'';op={type:'vente',u,f:u*V,b:0}}
-    else{const f=a*V;lab='Le client doit te payer';give=fc(f);sub=a?`Pour ${usd(a)} × ${fmt(V)}`:'';op={type:'vente',u:a,f,b:0}}
+    $('somLab').textContent='Somme du client (en francs)';
+    $('totLab').textContent='Total en dollars';
+    const u=t?Math.floor(s/t):0,r=s-u*t;
+    $('tot').textContent=fmt(u)+' $';
+    $('sub').textContent=s?(r>0?`Reste à rendre : ${fmt(r)} FC · taux ${fmt(t)}`:`Pas de reste · taux ${fmt(t)}`):'';
   }
-  $('rLab').textContent=lab;$('rVal').textContent=give;$('rSub').textContent=sub;
-  let w='';
-  if(op.u>0){
-    if(op.type==='achat'&&op.f>S.fF)w=`Fonds en francs insuffisant : il te manque ${fc(op.f-S.fF)}`;
-    if(op.type==='vente'&&op.u>S.fU)w=`Fonds en dollars insuffisant : il te manque ${usd(op.u-S.fU)}`;
-  }
-  $('rWarn').hidden=!w;$('rWarn').textContent=w;
-  cur=op.u>0?op:null;$('ok').disabled=!cur;
 }
 
-function labels(){
-  for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===S.mode);
-  for(const b of $('unit').children)b.setAttribute('aria-pressed',b.dataset.u===S.unit);
-  $('vendBox').hidden=S.mode!=='vend';$('achBox').hidden=S.mode==='vend';
-  $('amtLab').textContent=S.unit==='usd'?'Montant en dollars':'Montant en francs congolais';
-  const c=S.unit==='usd'?[1,5,10,20,50,100]:[5000,10000,20000,50000,100000];
-  $('chips').innerHTML=c.map(v=>`<button data-v="${v}">${S.unit==='usd'?v+' $':fmt(v)}</button>`).join('');
-}
-
-function head(){
-  const lo=minR(),hi=maxR();
-  $('hAch').textContent=lo===hi?fmt(lo):`${fmt(lo)} – ${fmt(hi)}`;$('hVen').textContent=fmt(S.ven);
-  $('gain').textContent='Gain pour 100 $ achetés : '+D.map(d=>`billets de ${d} $ → ${fc((S.ven-S.r[d])*100)}`).join(' · ');
-  $('cap').textContent=`Avec tes francs, tu peux acheter au moins ${usd(Math.floor(S.fF/hi||0))} · Tu peux vendre jusqu'à ${usd(S.fU)}.`;
-}
-
-function journal(){
-  let a=0,v=0,b=0;
-  for(const o of S.jr){if(o.type==='achat')a+=o.u;else v+=o.u;b+=o.b||0}
-  $('sA').textContent=usd(a);$('sV').textContent=usd(v);$('sB').textContent=fc(b);
-  $('jr').innerHTML=S.jr.length?S.jr.slice().reverse().map(o=>`<li><div><span class="tag ${o.type==='vente'?'a':''}">${o.type==='achat'?'Achat':'Vente'}</span> <span class="t">${o.h}</span><br><span class="n">${usd(o.u)}</span></div><div class="r n">${fc(o.f)}<br><span class="t">${o.type==='achat'?'gain '+fc(o.b):'au taux '+fmt(o.t)}</span></div></li>`).join(''):'<li class="empty">Aucune opération pour le moment.</li>';
-}
-
-function syncInputs(){$('tV').value=S.ven;$('fU').value=+S.fU.toFixed(2);$('fF').value=Math.round(S.fF)}
-function all(){labels();head();journal();calc()}
-
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;$('amt').value='';save();all()});
-$('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.unit=b.dataset.u;$('amt').value='';save();all()});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('amt').value=b.dataset.v;calc()});
-$('amt').addEventListener('input',calc);
-$('bills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;N[d]=Math.max(0,(N[d]||0)+ +b.dataset.k);document.querySelector(`.cnt[data-d="${d}"]`).value=N[d]||'';calc()});
-$('bills').addEventListener('input',e=>{const d=e.target.dataset.d;if(!d)return;N[d]=Math.max(0,parseInt(e.target.value,10)||0);calc()});
-$('rgrid').addEventListener('input',e=>{const d=e.target.dataset.r;if(!d)return;S.r[d]=num(e.target.value);save();renderBills();head();calc()});
-for(const [id,k] of [['tV','ven'],['fU','fU'],['fF','fF']])
-  $(id).addEventListener('input',()=>{S[k]=num($(id).value);save();head();calc()});
-
-$('ok').addEventListener('click',()=>{
-  if(!cur)return;
-  const d=new Date(),h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  S.jr.push({type:cur.type,u:cur.u,f:cur.f,b:cur.b,t:cur.type==='achat'?cur.f/cur.u:S.ven,h});
-  if(cur.type==='achat'){S.fU+=cur.u;S.fF-=cur.f}else{S.fU-=cur.u;S.fF+=cur.f}
-  N={};$('amt').value='';save();syncInputs();renderBills();all();
+$('openSet').addEventListener('click',()=>{const h=!$('set').hidden;$('set').hidden=h;$('openSet').setAttribute('aria-expanded',!h);if(!h)$('set').scrollIntoView({behavior:'smooth'})});
+$('sens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sens=b.dataset.s;$('som').value='';save();calc()});
+$('rates').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sel=+b.dataset.i;$('autre').value='';save();renderRates();calc()});
+$('som').addEventListener('input',calc);
+$('autre').addEventListener('input',()=>{renderRates();calc()});
+$('tlist').addEventListener('input',e=>{const i=e.target.dataset.e;if(i===undefined)return;S.T[i]=num(e.target.value);save();renderRates();calc()});
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||S.T.length<2)return;const x=+b.dataset.x;S.T.splice(x,1);if(x<S.sel)S.sel--;else if(x===S.sel)S.sel=0;save();renderList();renderRates();calc()});
+$('addT').addEventListener('click',()=>{S.T.push(S.T[S.T.length-1]||2300);save();renderList();renderRates();const ins=$('tlist').querySelectorAll('input');ins[ins.length-1].focus()});
+$('arr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.arr=+b.dataset.a;save();applyLook();calc()});
+$('theme').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.theme=b.dataset.t;save();applyLook()});
+$('size').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.k=+b.dataset.k;save();applyLook()});
+$('refresh').addEventListener('click',async()=>{
+  $('info').textContent='Chargement…';
+  try{
+    const r=await fetch('https://open.er-api.com/v6/latest/USD');const j=await r.json();
+    const v=j&&j.rates&&j.rates.CDF;if(!v)throw 0;
+    S.off={v:Math.round(v),d:new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})};save();showOff();
+  }catch(err){$('info').textContent='Pas de connexion internet. '+(S.off?'Dernier taux connu : '+fmt(S.off.v)+' FC ('+S.off.d+')':'')}
 });
-$('undo').addEventListener('click',()=>{
-  const o=S.jr.pop();if(!o)return;
-  if(o.type==='achat'){S.fU-=o.u;S.fF+=o.f}else{S.fU+=o.u;S.fF-=o.f}
-  save();syncInputs();all();
-});
-$('reset').addEventListener('click',()=>{$('conf').hidden=false});
-$('cNo').addEventListener('click',()=>{$('conf').hidden=true});
-$('cYes').addEventListener('click',()=>{S.jr=[];$('conf').hidden=true;save();all()});
+$('useOff').addEventListener('click',()=>{if(!S.off)return;$('autre').value=S.off.v;renderRates();calc();window.scrollTo({top:0,behavior:'smooth'})});
 
-syncInputs();renderRates();renderBills();all();
+applyLook();renderList();renderRates();showOff();calc();
 }
 </script>
 </body>
