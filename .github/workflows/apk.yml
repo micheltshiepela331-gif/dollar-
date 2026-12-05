@@ -19,6 +19,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
 .card{background:var(--soft);border-radius:16px;padding:16px;margin-top:16px}
 .n{font-variant-numeric:tabular-nums}
+.t{color:var(--mut);font-size:13px}
 .top{background:var(--deep);color:#fff;padding:14px 12px 18px;border-bottom:6px solid var(--yel)}
 .top .in{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
 .top h1{margin:0;font-size:32px;line-height:1.05;font-weight:800}
@@ -35,23 +36,27 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
 .big{font-size:28px;font-weight:800;min-height:60px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chips button{min-width:56px}
+.bill{display:grid;grid-template-columns:minmax(0,1fr) 44px 54px 44px minmax(0,1.1fr);gap:6px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.bill b{display:block;font-size:18px}
+.bill button{padding:0;font-size:22px}
+.bill .cnt{text-align:center;padding:4px;min-height:44px;font-weight:800}
+.bill .st{text-align:right;font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .res{margin-top:14px;background:var(--deep);color:#fff;border-radius:14px;padding:14px 16px}
 .res .lab{color:#cfe2f5}
-.res .val{font-size:clamp(30px,9vw,52px);font-weight:800;line-height:1.05;white-space:normal;overflow-wrap:anywhere}
+.res .val{font-size:clamp(30px,9vw,52px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
 .res .sub{margin-top:6px;font-size:15px;color:#ffe766}
 .warn{margin-top:8px;color:#fff;background:var(--red);border-radius:8px;padding:6px 10px;font-size:14px}
 .ok{width:100%;margin-top:12px;background:var(--yel);border-color:var(--yel);color:#0b1b2b;font-size:18px;min-height:52px}
 .ok:disabled{opacity:.45;cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
 .note{font-size:14px;color:var(--mut);margin:8px 0 0}
-.marge{margin-top:8px;font-weight:600;white-space:normal}
 .tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .tot div{background:var(--bg);border-radius:10px;padding:8px;text-align:center}
 .tot span{display:block;font-size:13px;color:var(--mut)}
-.tot b{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.tot b{font-size:15px;overflow-wrap:anywhere}
 .jr{list-style:none;margin:0;padding:0}
 .jr li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.jr .t{color:var(--mut);font-size:13px}
 .jr .r{text-align:right}
 .tag{font-size:13px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--blue);color:#fff}
 .tag.a{background:var(--red)}
@@ -66,7 +71,7 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
 <header class="top"><div class="in">
   <div><h1>Change</h1><small>Shop Rédemption · USD ↔ FC</small></div>
   <div class="rates">
-    <div class="rate"><span>J'achète 1 $</span><b class="n" id="hAch">—</b></div>
+    <div class="rate"><span>J'achète</span><b class="n" id="hAch">—</b></div>
     <div class="rate"><span>Je vends 1 $</span><b class="n" id="hVen">—</b></div>
   </div>
 </div></header>
@@ -78,13 +83,19 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
     <button data-m="vend" aria-pressed="true">Client vend des $</button>
     <button data-m="achete" aria-pressed="false">Client achète des $</button>
   </div>
-  <div class="seg u" id="unit">
-    <button data-u="usd" aria-pressed="true" id="uUsd">Il apporte des $</button>
-    <button data-u="fc" aria-pressed="false" id="uFc">Il veut des FC</button>
+  <div id="vendBox">
+    <div class="lab">Compte les billets du client (touche + pour chaque billet)</div>
+    <div id="bills"></div>
   </div>
-  <label class="lab" for="amt" id="amtLab">Montant en dollars</label>
-  <input id="amt" class="big n" inputmode="decimal" placeholder="0" autocomplete="off">
-  <div class="chips" id="chips"></div>
+  <div id="achBox" hidden>
+    <div class="seg u" id="unit">
+      <button data-u="fc" aria-pressed="true">Il apporte des FC</button>
+      <button data-u="usd" aria-pressed="false">Il veut des $</button>
+    </div>
+    <label class="lab" for="amt" id="amtLab">Montant en francs congolais</label>
+    <input id="amt" class="big n" inputmode="decimal" placeholder="0" autocomplete="off">
+    <div class="chips" id="chips"></div>
+  </div>
   <div class="res" aria-live="polite">
     <div class="lab" id="rLab">Tu donnes au client</div>
     <div class="val n" id="rVal">0 FC</div>
@@ -95,12 +106,12 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
 </section>
 
 <section class="card">
-  <h2>Mes taux du jour</h2>
-  <div class="grid2">
-    <div><label class="lab" for="tA">Taux d'achat (1 $ =)</label><input id="tA" class="n" inputmode="decimal"></div>
-    <div><label class="lab" for="tV">Taux de vente (1 $ =)</label><input id="tV" class="n" inputmode="decimal"></div>
-  </div>
-  <div class="marge" id="marge"></div>
+  <h2>Mes taux</h2>
+  <label class="lab" for="tV">Taux de vente (1 $ =)</label>
+  <input id="tV" class="n" inputmode="decimal">
+  <div class="lab" style="margin-top:12px">Taux d'achat selon le billet (1 $ =)</div>
+  <div class="rgrid" id="rgrid"></div>
+  <p class="note" id="gain"></p>
 </section>
 
 <section class="card">
@@ -129,7 +140,7 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
     Effacer tout le journal du jour ? Le fonds reste comme il est.
     <div class="row"><button id="cYes" style="border-color:var(--red)">Oui, effacer</button><button id="cNo">Non</button></div>
   </div>
-  <p class="note">Bénéfice estimé = dollars × (taux de vente − taux d'achat).</p>
+  <p class="note">Bénéfice = ce que tu gagnes en revendant au taux de vente les dollars achetés.</p>
 </section>
 
 </main>
@@ -137,75 +148,91 @@ input{font-size:16px;width:100%;min-height:48px;padding:8px 12px;border:2px soli
 <script>
 {
 const $=id=>document.getElementById(id);
+const D=[1,2,5,10,20,50,100];
 const fmt=(x,d=0)=>Number(x||0).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const usd=x=>fmt(x,Number.isInteger(+x)?0:2)+' $';
 const fc=x=>fmt(Math.round(x))+' FC';
 const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0};
-let S={ach:2280,ven:2300,fU:0,fF:0,mode:'vend',unit:'usd',jr:[]};
-try{const raw=localStorage.getItem('changeRedemption');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
-const save=()=>{try{localStorage.setItem('changeRedemption',JSON.stringify(S))}catch(e){}};
-let cur=null;
+const R0={1:2200,2:2200,5:2200,10:2200,20:2250,50:2280,100:2280};
+let S={ven:2300,r:{...R0},fU:0,fF:0,mode:'vend',unit:'fc',jr:[]};
+try{const raw=localStorage.getItem('changeRedemption2');if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+S.r=Object.assign({...R0},S.r);
+const save=()=>{try{localStorage.setItem('changeRedemption2',JSON.stringify(S))}catch(e){}};
+let N={},cur=null;
+const maxR=()=>Math.max(...D.map(d=>S.r[d]));
+const minR=()=>Math.min(...D.map(d=>S.r[d]));
+
+function renderBills(){
+  $('bills').innerHTML=D.map(d=>`<div class="bill"><div><b>${d} $</b><span class="t">à ${fmt(S.r[d])}</span></div><button data-d="${d}" data-k="-1" aria-label="moins un billet de ${d}">−</button><input class="cnt n" data-d="${d}" inputmode="numeric" placeholder="0" value="${N[d]||''}" aria-label="nombre de billets de ${d}"><button data-d="${d}" data-k="1" aria-label="plus un billet de ${d}">+</button><div class="st n" id="st${d}"></div></div>`).join('');
+}
+function renderRates(){
+  $('rgrid').innerHTML=D.map(d=>`<div><label class="lab" for="r${d}">Billet ${d} $</label><input id="r${d}" data-r="${d}" class="n" inputmode="decimal" value="${S.r[d]}"></div>`).join('');
+}
 
 function calc(){
-  const a=num($('amt').value),A=S.ach,V=S.ven;
   let give='',sub='',lab='Tu donnes au client',op=null;
   if(S.mode==='vend'){
-    if(S.unit==='usd'){const f=a*A;give=fc(f);sub=a?`Il te donne ${usd(a)} × ${fmt(A)}`:'';op={type:'achat',u:a,f}}
-    else{const u=Math.ceil(a/A*100)/100;lab='Le client doit te donner';give=usd(u);sub=a?`Pour recevoir ${fc(a)} au taux ${fmt(A)}`:'';op={type:'achat',u,f:a}}
+    let u=0,f=0,b=0;
+    for(const d of D){const c=N[d]||0,s=c*d*S.r[d];u+=c*d;f+=s;b+=c*d*(S.ven-S.r[d]);$('st'+d).textContent=c?fc(s):''}
+    give=fc(f);sub=u?`Pour ${usd(u)} en billets · ton gain : ${fc(b)}`:'Touche + pour chaque billet du client';
+    op={type:'achat',u,f,b};
   }else{
-    if(S.unit==='fc'){const u=Math.floor(a/V),r=a-u*V;give=usd(u);sub=a?(r>0?`Monnaie à rendre : ${fc(r)}`:'Pas de monnaie à rendre'):'';op={type:'vente',u,f:u*V}}
-    else{const f=a*V;lab='Le client doit te payer';give=fc(f);sub=a?`Pour ${usd(a)} × ${fmt(V)}`:'';op={type:'vente',u:a,f}}
+    const a=num($('amt').value),V=S.ven;
+    if(S.unit==='fc'){const u=Math.floor(a/V),r=a-u*V;give=usd(u);sub=a?(r>0?`Monnaie à rendre : ${fc(r)}`:'Pas de monnaie à rendre'):'';op={type:'vente',u,f:u*V,b:0}}
+    else{const f=a*V;lab='Le client doit te payer';give=fc(f);sub=a?`Pour ${usd(a)} × ${fmt(V)}`:'';op={type:'vente',u:a,f,b:0}}
   }
   $('rLab').textContent=lab;$('rVal').textContent=give;$('rSub').textContent=sub;
   let w='';
-  if(op&&op.u>0){
+  if(op.u>0){
     if(op.type==='achat'&&op.f>S.fF)w=`Fonds en francs insuffisant : il te manque ${fc(op.f-S.fF)}`;
     if(op.type==='vente'&&op.u>S.fU)w=`Fonds en dollars insuffisant : il te manque ${usd(op.u-S.fU)}`;
   }
   $('rWarn').hidden=!w;$('rWarn').textContent=w;
-  cur=op&&op.u>0?op:null;$('ok').disabled=!cur;
+  cur=op.u>0?op:null;$('ok').disabled=!cur;
 }
 
 function labels(){
   for(const b of $('mode').children)b.setAttribute('aria-pressed',b.dataset.m===S.mode);
   for(const b of $('unit').children)b.setAttribute('aria-pressed',b.dataset.u===S.unit);
-  if(S.mode==='vend'){$('uUsd').textContent='Il apporte des $';$('uFc').textContent='Il veut des FC'}
-  else{$('uUsd').textContent='Il veut des $';$('uFc').textContent='Il apporte des FC'}
+  $('vendBox').hidden=S.mode!=='vend';$('achBox').hidden=S.mode==='vend';
   $('amtLab').textContent=S.unit==='usd'?'Montant en dollars':'Montant en francs congolais';
   const c=S.unit==='usd'?[1,5,10,20,50,100]:[5000,10000,20000,50000,100000];
   $('chips').innerHTML=c.map(v=>`<button data-v="${v}">${S.unit==='usd'?v+' $':fmt(v)}</button>`).join('');
 }
 
 function head(){
-  $('hAch').textContent=fmt(S.ach);$('hVen').textContent=fmt(S.ven);
-  const m=S.ven-S.ach;$('marge').textContent=`Marge : ${fmt(m)} FC par dollar · ${fmt(m*100)} FC pour 100 $`;
-  $('cap').textContent=`Avec tes francs, tu peux acheter jusqu'à ${usd(Math.floor(S.fF/S.ach||0))} · Tu peux vendre jusqu'à ${usd(S.fU)}.`;
+  const lo=minR(),hi=maxR();
+  $('hAch').textContent=lo===hi?fmt(lo):`${fmt(lo)} – ${fmt(hi)}`;$('hVen').textContent=fmt(S.ven);
+  $('gain').textContent='Gain pour 100 $ achetés : '+D.map(d=>`billets de ${d} $ → ${fc((S.ven-S.r[d])*100)}`).join(' · ');
+  $('cap').textContent=`Avec tes francs, tu peux acheter au moins ${usd(Math.floor(S.fF/hi||0))} · Tu peux vendre jusqu'à ${usd(S.fU)}.`;
 }
 
 function journal(){
   let a=0,v=0,b=0;
-  for(const o of S.jr){if(o.type==='achat')a+=o.u;else v+=o.u;b+=o.u*o.m}
+  for(const o of S.jr){if(o.type==='achat')a+=o.u;else v+=o.u;b+=o.b||0}
   $('sA').textContent=usd(a);$('sV').textContent=usd(v);$('sB').textContent=fc(b);
-  $('jr').innerHTML=S.jr.length?S.jr.slice().reverse().map(o=>`<li><div><span class="tag ${o.type==='vente'?'a':''}">${o.type==='achat'?'Achat':'Vente'}</span> <span class="t">${o.h}</span><br><span class="n">${usd(o.u)}</span></div><div class="r n">${fc(o.f)}<br><span class="t">au taux ${fmt(o.t)}</span></div></li>`).join(''):'<li class="empty">Aucune opération pour le moment.</li>';
+  $('jr').innerHTML=S.jr.length?S.jr.slice().reverse().map(o=>`<li><div><span class="tag ${o.type==='vente'?'a':''}">${o.type==='achat'?'Achat':'Vente'}</span> <span class="t">${o.h}</span><br><span class="n">${usd(o.u)}</span></div><div class="r n">${fc(o.f)}<br><span class="t">${o.type==='achat'?'gain '+fc(o.b):'au taux '+fmt(o.t)}</span></div></li>`).join(''):'<li class="empty">Aucune opération pour le moment.</li>';
 }
 
-function syncInputs(){$('tA').value=S.ach;$('tV').value=S.ven;$('fU').value=+S.fU.toFixed(2);$('fF').value=Math.round(S.fF)}
+function syncInputs(){$('tV').value=S.ven;$('fU').value=+S.fU.toFixed(2);$('fF').value=Math.round(S.fF)}
 function all(){labels();head();journal();calc()}
 
-$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;S.unit=S.mode==='vend'?'usd':'fc';$('amt').value='';save();all()});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;$('amt').value='';save();all()});
 $('unit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.unit=b.dataset.u;$('amt').value='';save();all()});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('amt').value=b.dataset.v;calc()});
 $('amt').addEventListener('input',calc);
-for(const [id,k] of [['tA','ach'],['tV','ven'],['fU','fU'],['fF','fF']])
+$('bills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;N[d]=Math.max(0,(N[d]||0)+ +b.dataset.k);document.querySelector(`.cnt[data-d="${d}"]`).value=N[d]||'';calc()});
+$('bills').addEventListener('input',e=>{const d=e.target.dataset.d;if(!d)return;N[d]=Math.max(0,parseInt(e.target.value,10)||0);calc()});
+$('rgrid').addEventListener('input',e=>{const d=e.target.dataset.r;if(!d)return;S.r[d]=num(e.target.value);save();renderBills();head();calc()});
+for(const [id,k] of [['tV','ven'],['fU','fU'],['fF','fF']])
   $(id).addEventListener('input',()=>{S[k]=num($(id).value);save();head();calc()});
 
 $('ok').addEventListener('click',()=>{
   if(!cur)return;
   const d=new Date(),h=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
-  const t=cur.type==='achat'?S.ach:S.ven;
-  S.jr.push({type:cur.type,u:cur.u,f:cur.f,t,m:S.ven-S.ach,h});
+  S.jr.push({type:cur.type,u:cur.u,f:cur.f,b:cur.b,t:cur.type==='achat'?cur.f/cur.u:S.ven,h});
   if(cur.type==='achat'){S.fU+=cur.u;S.fF-=cur.f}else{S.fU-=cur.u;S.fF+=cur.f}
-  $('amt').value='';save();syncInputs();all();
+  N={};$('amt').value='';save();syncInputs();renderBills();all();
 });
 $('undo').addEventListener('click',()=>{
   const o=S.jr.pop();if(!o)return;
@@ -216,7 +243,7 @@ $('reset').addEventListener('click',()=>{$('conf').hidden=false});
 $('cNo').addEventListener('click',()=>{$('conf').hidden=true});
 $('cYes').addEventListener('click',()=>{S.jr=[];$('conf').hidden=true;save();all()});
 
-syncInputs();all();
+syncInputs();renderRates();renderBills();all();
 }
 </script>
 </body>
